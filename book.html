@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Dorcus</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(140deg,#1f1c2c,#3a2f4a,#4a3a5a);
+color:white;
+overflow:hidden;
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+color:#ff8fb1;
+font-size:18px;
+animation:float 10s linear infinite;
+opacity:.6;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+/* main card */
+
+.card{
+width:90%;
+max-width:520px;
+padding:45px;
+border-radius:20px;
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(10px);
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+text-align:center;
+animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+h1{
+font-size:34px;
+margin-bottom:15px;
+color:#ffb6c9;
+}
+
+p{
+font-size:17px;
+line-height:1.7;
+opacity:.9;
+}
+
+/* input */
+
+input{
+width:100%;
+margin-top:20px;
+padding:13px;
+border-radius:10px;
+border:none;
+font-size:16px;
+text-align:center;
+}
+
+button{
+margin-top:20px;
+padding:13px 26px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff6a88,#ff99ac);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.hidden{
+display:none;
+}
+
+.final{
+font-size:26px;
+color:#ffb6c9;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts -->
+
+<script>
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(6+Math.random()*6)+"s";
+document.body.appendChild(h);
+}
+</script>
+
+
+<div class="card" id="page1">
+
+<h1>Welcome Dorcus ❤️</h1>
+
+<p>
+I created this little page just for you.  
+Before you continue, please confirm it's really you by ENTERING MY PHONE NUMBER.
+</p>
+
+<input id="phone" placeholder="Type here">
+
+<button onclick="check()">Continue</button>
+
+<p id="error" style="color:#ff9aa2;margin-top:10px;"></p>
+
+</div>
+
+
+<div class="card hidden" id="page2">
+
+<p>
+Dorcus, I’m truly sorry for missing your video call earlier. That moment mattered, and I regret letting it pass. It wasn’t because you aren’t important to me. Sometimes I make mistakes, but my care for you stays real and constant. Please forgive me and know my heart still chooses you every day.
+</p>
+
+<br>
+
+<p style="color:#ffb6c9;font-weight:bold;">
+I love you, Dorcus.
+</p>
+
+<button onclick="forgive()">Click if you forgave me ❤️</button>
+
+</div>
+
+
+<div class="card hidden" id="page3">
+
+<div class="final">
+Filex loves you more than you think, always ❤️
+</div>
+
+</div>
+
+
+<script>
+
+function check(){
+
+let num=document.getElementById("phone").value;
+
+if(num==="0620662313"){
+
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+
+}else{
+
+document.getElementById("error").innerText="That number doesn't match.";
+
+}
+
+}
+
+function forgive(){
+
+document.getElementById("page2").classList.add("hidden");
+document.getElementById("page3").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
